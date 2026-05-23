@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentTraffic.io | Programmatic Traffic & Revenue Optimization</title>
+    <meta name="description" content="Deploy a swarm of autonomous traffic agents to optimize SEO, drive organic traffic, and generate passive ad revenue in real-time.">
+    <!-- Tab Icon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo" onclick="switchPage('landing'); return false;">
+                <div class="logo-icon">T</div>
+                <span>AgentTraffic<span>.io</span></span>
+            </a>
+            
+            <nav>
+                <button class="nav-link active" id="nav-landing" onclick="switchPage('landing')">
+                    <i data-lucide="home"></i> Home
+                </button>
+                <button class="nav-link" id="nav-dashboard" onclick="switchPage('dashboard')">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </button>
+                <button class="nav-link" id="nav-docs" onclick="switchPage('docs')">
+                    <i data-lucide="code-2"></i> API Config
+                </button>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="system-status" id="system-status">
+                    <div class="pulse-dot" id="system-pulse"></div>
+                    <span id="system-status-text">SYSTEM ONLINE</span>
+                </div>
+                <button class="btn btn-secondary" onclick="switchPage('dashboard')">
+                    Launch Swarm
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main>
+
+        <!-- PAGE 1: LANDING PAGE & CALCULATOR -->
+        <section class="page-view active" id="page-landing">
+            
+            <!-- Hero Landing Section -->
+            <div class="hero-section">
+                <div class="hero-text">
+                    <h1>Swarm Automate <br><span>Website Traffic</span> & Revenue</h1>
+                    <p>Deploy a network of decentralized autonomous traffic agents that simulate authentic browser interactions, execute target search queries, index web pages, and optimize programmatic ad revenue splits.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-cyan" onclick="switchPage('dashboard')">
+                            <i data-lucide="terminal"></i> Enter Dashboard
+                        </button>
+                        <button class="btn btn-secondary" onclick="scrollToCalculator()">
+                            <i data-lucide="calculator"></i> Estimate Earnings
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-graphic">
+                    <div class="hero-mockup-wrapper glass-panel glow-primary">
+                        <img src="hero.png" alt="Autonomous Agent Data Swarm Map" class="hero-img" id="hero-image-tag">
+                        <div class="hero-overlay"></div>
+                        <div class="hero-badge">Swarm Active</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Cards -->
+            <div class="features-grid">
+                <div class="feature-card glass-panel">
+                    <div class="feature-icon"><i data-lucide="search"></i></div>
+                    <h3>Search Intent Bots</h3>
+                    <p>Programmatic agents execute search queries, crawl search engine results, click target URLs, and dwell to mimic real organic search signals.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="feature-icon"><i data-lucide="share-2"></i></div>
+                    <h3>Social Referral Loops</h3>
+                    <p>Generate high-authority social shares, backlinks, and traffic click-through loops from popular community aggregator networks.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="feature-icon"><i data-lucide="coins"></i></div>
+                    <h3>Smart Yield Arbitrage</h3>
+                    <p>Real-time machine learning bots calculate page-value ratios and dynamic CPC rates, automatically directing traffic where ad RPM is highest.</p>
+                </div>
+            </div>
+
+            <!-- Interactive ROI Calculator -->
+            <div class="calc-section glass-panel glow-secondary" id="roi-calculator">
+                <div class="calc-title">
+                    <h2>Traffic Revenue Estimator</h2>
+                    <p>Adjust the simulation parameters below to calculate estimated passive ad revenues.</p>
+                </div>
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <div class="calc-group">
+                            <div class="calc-label-row">
+                                <span class="calc-label">Target Daily Clicks / Impressions</span>
+                                <span class="calc-value" id="calc-clicks-val">50,000</span>
+                            </div>
+                            <input type="range" id="calc-clicks" min="1000" max="500000" step="5000" value="50000" oninput="calculateROI()">
+                        </div>
+                        
+                        <div class="calc-group">
+                            <div class="calc-label-row">
+                                <span class="calc-label">Traffic Geo Distribution</span>
+                            </div>
+                            <select id="calc-geo" class="calc-select" onchange="calculateROI()">
+                                <option value="tier1">Tier 1 (US, UK, CA, AU) - Max RPM</option>
+                                <option value="tier2" selected>Tier 2 (EU, JP, SG) - High RPM</option>
+                                <option value="tier3">Tier 3 (Global Mixed) - Muted RPM</option>
+                            </select>
+                        </div>
+                        
+                        <div class="calc-group">
+                            <div class="calc-label-row">
+                                <span class="calc-label">Monetization Domain Niche</span>
+                            </div>
+                            <select id="calc-niche" class="calc-select" onchange="calculateROI()">
+                                <option value="finance">Finance & Banking (High Click-value)</option>
+                                <option value="tech" selected>Software & Technology (Premium CPM)</option>
+                                <option value="ecommerce">E-Commerce & Retail (Standard CPC)</option>
+                                <option value="gaming">Gaming & Entertainment (High Volume)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="calc-output glass-panel">
+                        <div class="calc-output-label">Estimated Monthly Revenue</div>
+                        <div class="calc-output-val" id="calc-revenue-output">$1,850.00</div>
+                        <div class="calc-breakdown">
+                            <div class="breakdown-item">
+                                <div class="breakdown-label">RPM Rate</div>
+                                <div class="breakdown-val" id="calc-rpm-val">$18.50</div>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="breakdown-label">Agents Needed</div>
+                                <div class="breakdown-val" id="calc-agents-val">12 Nodes</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- PAGE 2: AGENT CONTROL DASHBOARD -->
+        <section class="page-view" id="page-dashboard">
+            
+            <!-- System Master Controller Strip -->
+            <div class="console-master-bar glass-panel glow-secondary">
+                <div class="master-bar-title">
+                    <div class="master-pulse" id="master-pulse-light"></div>
+                    <h2 class="panel-title" id="master-status-text">NETWORK INACTIVE</h2>
+                </div>
+                <div class="switch-wrapper">
+                    <span class="switch-label">SWARM SYSTEM STATE</span>
+                    <label class="switch">
+                        <input type="checkbox" id="system-toggle" onchange="toggleSystem()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Stats strip cards -->
+            <div class="dashboard-stats-strip">
+                <div class="stat-strip-card glass-panel">
+                    <div class="stat-icon primary"><i data-lucide="radio"></i></div>
+                    <div class="stat-details">
+                        <span class="stat-label">Active Swarm Agents</span>
+                        <span class="stat-val" id="stat-active-agents">0 / 4</span>
+                    </div>
+                </div>
+                <div class="stat-strip-card glass-panel">
+                    <div class="stat-icon secondary"><i data-lucide="activity"></i></div>
+                    <div class="stat-details">
+                        <span class="stat-label">Simulated Clicks/sec</span>
+                        <span class="stat-val" id="stat-clicks-sec">0.00</span>
+                    </div>
+                </div>
+                <div class="stat-strip-card glass-panel">
+                    <div class="stat-icon accent"><i data-lucide="trending-up"></i></div>
+                    <div class="stat-details">
+                        <span class="stat-label">Estimated Current RPM</span>
+                        <span class="stat-val" id="stat-current-rpm">$0.00</span>
+                    </div>
+                </div>
+                <div class="stat-strip-card glass-panel">
+                    <div class="stat-icon success"><i data-lucide="globe"></i></div>
+                    <div class="stat-details">
+                        <span class="stat-label">Gross Simulated Traffic</span>
+                        <span class="stat-val" id="stat-total-visits">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Split Grid -->
+            <div class="dashboard-grid">
+                
+                <!-- Left Column: Graph & Agent Swarm Configuration -->
+                <div style="display: flex; flex-direction: column; gap: 24px;">
+                    <!-- Real-Time Metrics Chart -->
+                    <div class="analytics-panel glass-panel glow-primary">
+                        <div class="panel-header">
+                            <div>
+                                <h3 class="panel-title">Real-Time Traffic Generation</h3>
+                                <span class="panel-subtitle">Simulated visits generated vs monetization return per minute</span>
+                            </div>
+                            <span class="system-status" style="border: none; background: rgba(139, 92, 246, 0.1); color: var(--color-primary);">
+                                Live Feed updating
+                            </span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="liveChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Swarm Agents Cards Grid -->
+                    <div class="agents-grid">
+                        
+                        <!-- Agent 1: Search Intent crawler -->
+                        <div class="agent-card glass-panel" id="agent-1">
+                            <div class="agent-card-header">
+                                <div class="agent-info">
+                                    <span class="agent-name">SearchIntent Bot</span>
+                                    <span class="agent-desc">Performs searches and executes direct page visits</span>
+                                </div>
+                                <div class="agent-toggle">
+                                    <span class="status-indicator"></span>
+                                    <span class="toggle-text">Off</span>
+                                </div>
+                            </div>
+                            <div class="agent-stats">
+                                <div class="agent-stat-box">
+                                    <span class="agent-stat-label">RPM Weight</span>
+                                    <span class="agent-stat-value">$24.50</span>
+                                </div>
+                                <div class="agent-stat-box">
+                                    <span class="agent-stat-label">Generated Click Count</span>
+                                    <span class="agent-stat-value" id="agent-1-clicks">0</span>
+                                </div>
+                            </div>
+                            <div class="agent-slider-group">
+                                <div class="slider-labels">
+                                    <span>Intensity Scale</span>
+                                    <span id="agent-1-slider-val">5 Nodes</span>
+                                </div>
+                                <input type="range" id="agent-1-slider" min="0" max="20" value="5" oninput="updateAgentIntensity(1)">
+                            </div>
+                        </div>
+
+                        <!-- Agent 2: Social Viral Referrer -->
+                        <div class="agent-card glass-panel" id="agent-2">
+                            <div class="agent-card-header">
+                                <div class="agent-info">
+                                    <span class="agent-name">ViralReferrer Bot</span>
+                                    <span class="agent-desc">Simulates referral vectors from community forums</span>
+                                </div>
+                                <div class="agent-toggle">
+                                    <span class="status-indicator"></span>
+                                    <span class="toggle-text">Off</span>
+                                </div>
+                            </div>
+                            <div class="agent-stats">
+                                <div class="agent-stat-box">
+                                    <span class="agent-stat-label">RPM Weight</span>
+                                    <span class="agent-stat-value">$16.20</span>
+                                </div>
+                                <div class="agent-stat-box">
+                                    <span class="agent-stat-label">Generated Click Count</span>
+                                    <span class="agent-stat-value" id="agent-2-clicks">0</span>
+                                </div>
+                            </div>
+                            <div class="agent-slider-group">
+                                <div class="slider-labels">
+                                    <span>Intensity Scale</span>
+                                    <span id="agent-2-slider-val">0 Nodes</span>
+                                </div>
+                                <input type="range" id="agent-2-slider" min="0" max="20" value="0" oninput="updateAgentIntensity(2)">
+                            </div>
+                        </div>
+
+                        <!-- Agent 3: Ad Arbitrage Swarmer -->
+                        <div class="agent-card glass-panel" id="agent-3">
+                            <div class="agent-card-header">
+                                <div class="agent-info">
+                                    <span class="agent-name">Arbitrage Swarmer</span>
+                                    <span class="agent-desc">Spins up impressions in high bidding categories</span>
+                                </div>
+                                <div class="agent-toggle">
+                                    <span class="status-indicator"></span>
+                                    <span class="toggle-text">Off</span>
+                                </div>
+                            </div>
+                            <div class="agent-stats">
+                                <div class="agent-stat-box">
+                                    <span class="agent-stat-label">RPM Weight</span>
+                                    <span class="agent-stat-value">$32.10</span>
+                                </div>
+                                <div class="agent-stat-box">
+                                    <span class="agent-stat-label">Generated Click Count</span>
+                                    <span class="agent-stat-value" id="agent-3-clicks">0</span>
+                                </div>
+                            </div>
+                            <div class="agent-slider-group">
+                                <div class="slider-labels">
+                                    <span>Intensity Scale</span>
+                                    <span id="agent-3-slider-val">0 Nodes</span>
+                                </div>
+                                <input type="range" id="agent-3-slider" min="0" max="20" value="0" oninput="updateAgentIntensity(3)">
+                            </div>
+                        </div>
+
+                        <!-- Agent 4: Direct Fingerprint Bot -->
+                        <div class="agent-card glass-panel" id="agent-4">
+                            <div class="agent-card-header">
+                                <div class="agent-info">
+                                    <span class="agent-name">Fingerprint Mimic</span>
+                                    <span class="agent-desc">Mimics deep device fingerprints to bypass filter logs</span>
+                                </div>
+                                <div class="agent-toggle">
+                                    <span class="status-indicator"></span>
+                                    <span class="toggle-text">Off</span>
+                                </div>
+                            </div>
+                            <div class="agent-stats">
+                                <div class="agent-stat-box">
+                                    <span class="agent-stat-label">RPM Weight</span>
+                                    <span class="agent-stat-value">$19.80</span>
+                                </div>
+                                <div class="agent-stat-box">
+                                    <span class="agent-stat-label">Generated Click Count</span>
+                                    <span class="agent-stat-value" id="agent-4-clicks">0</span>
+                                </div>
+                            </div>
+                            <div class="agent-slider-group">
+                                <div class="slider-labels">
+                                    <span>Intensity Scale</span>
+                                    <span id="agent-4-slider-val">0 Nodes</span>
+                                </div>
+                                <input type="range" id="agent-4-slider" min="0" max="20" value="0" oninput="updateAgentIntensity(4)">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Terminal Console Logs & Wallet details -->
+                <div class="sidebar-grid">
+                    
+                    <!-- Terminal Console panel -->
+                    <div class="terminal-panel glass-panel">
+                        <div class="panel-header" style="margin-bottom: 12px;">
+                            <div>
+                                <h3 class="panel-title">Active Swarm Log Output</h3>
+                                <span class="panel-subtitle" style="font-family: var(--font-mono); font-size: 11px;">stdo_stream://agent_node_daemon</span>
+                            </div>
+                            <i data-lucide="terminal" style="width: 16px; height: 16px; color: var(--color-secondary);"></i>
+                        </div>
+                        <div class="terminal-window" id="console-logs">
+                            <div class="terminal-line"><span class="timestamp">[13:06:55]</span> <span class="action">AgentTraffic daemon initialized. Ready for connections.</span></div>
+                            <div class="terminal-line"><span class="timestamp">[13:06:55]</span> <span class="action">Standard ports mapped. SSL Handshake complete.</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Wallet & Balance Panel -->
+                    <div class="wallet-panel glass-panel glow-secondary">
+                        <div class="balance-card">
+                            <span class="balance-label">Total Simulated Balance</span>
+                            <div class="balance-amount">$<span id="wallet-balance">0.000000</span></div>
+                            <div class="wallet-quick-actions">
+                                <button class="btn btn-cyan" style="width:100%" onclick="openWithdrawModal()">
+                                    <i data-lucide="wallet"></i> Process Settlement
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="transaction-list-title">Settlement Record</div>
+                        <div class="transaction-list" id="transaction-list">
+                            <!-- Populated dynamically -->
+                            <div class="transaction-item">
+                                <div class="tx-info">
+                                    <span class="tx-method">Referral Seed Bonus</span>
+                                    <span class="tx-date">2026-05-23 11:20</span>
+                                </div>
+                                <span class="tx-amount plus">+$10.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PAGE 3: DEVELOPER API CONFIG -->
+        <section class="page-view" id="page-docs">
+            <div class="docs-layout">
+                <div class="docs-nav-card glass-panel">
+                    <ul class="docs-nav-list">
+                        <li class="docs-nav-item active" id="docs-item-overview" onclick="switchDocsSection('overview')">API Swarm Overview</li>
+                        <li class="docs-nav-item" id="docs-item-rate" onclick="switchDocsSection('rate')">Programmatic Traffic endpoint</li>
+                        <li class="docs-nav-item" id="docs-item-status" onclick="switchDocsSection('status')">Swarm Status Webhook</li>
+                    </ul>
+                </div>
+                
+                <div class="docs-content-card glass-panel">
+                    <!-- SECTION 1: OVERVIEW -->
+                    <div class="docs-content-section active" id="docs-sec-overview">
+                        <h2>Developer Swarm Integration</h2>
+                        <p>Leverage the programmatic backend of AgentTraffic.io. By utilizing our external JSON API, developers can trigger remote node deployments, change target traffic weights, and stream metrics into custom telemetry dashboards.</p>
+                        
+                        <p>Each request requires authorization via a private JSON Web Token (JWT) provided in your user profile dashboard settings.</p>
+                        
+                        <div class="form-group" style="margin-top: 24px;">
+                            <label>YOUR PROJECT JWT API TOKEN</label>
+                            <div style="position: relative; display: flex;">
+                                <input type="text" class="form-input" value="eyJhY3RpdmUiOnRydWUsImFnZW50X2tleSI6ImF0X2E3Zjc5ZDk5YmFhZjRlYWE4YzhjIiwibm9kZXMiOjEyMH0" readonly id="api-token-box" style="font-family: var(--font-mono); font-size: 12px; padding-right: 100px;">
+                                <button class="btn btn-cyan" style="position: absolute; right: 0; top: 0; bottom: 0; border-top-left-radius: 0; border-bottom-left-radius: 0;" onclick="copyApiToken()">
+                                    Copy Token
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2: ENDPOINT DEPLOY -->
+                    <div class="docs-content-section" id="docs-sec-rate">
+                        <h2>Trigger Programmatic Traffic Swarms</h2>
+                        <p>Endpoint to spin up programmatic visits on demand. Pass targeted keywords, referring sites, and geographic preferences in the JSON payload.</p>
+                        
+                        <div class="code-block">
+<code>curl -X POST https://api.agenttraffic.io/v1/swarm/deploy \
+  -H "Authorization: Bearer <YOUR_API_TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "target_url": "https://yoursite.com/landing",
+    "keywords": ["buy premium software", "saas pricing", "cloud tools"],
+    "intensity_level": 8,
+    "geo_target": "US",
+    "dwell_time_seconds": 90
+  }'</code>
+                        </div>
+                        
+                        <p><strong>Response format (202 Accepted):</strong></p>
+                        <div class="code-block json">
+<code>{
+  "status": "deployment_initiated",
+  "swarm_id": "sw_90aa221ffc2f",
+  "assigned_nodes": 8,
+  "estimated_rpm": 28.50,
+  "timestamp": "2026-05-23T17:08:12Z"
+}</code>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 3: WEBHOOKS -->
+                    <div class="docs-content-section" id="docs-sec-status">
+                        <h2>Webhook Notifications</h2>
+                        <p>Configure a webhook URL to receive real-time payload updates whenever your swarm nodes trigger significant milestones (e.g. payout threshold reached, rate limits reached, or IP rotations).</p>
+                        
+                        <p>Provide the hook URL in your configuration panel, and we will send a POST payload for any event.</p>
+                        
+                        <div class="code-block json">
+<code>{
+  "event": "node.payout_threshold",
+  "data": {
+    "swarm_id": "sw_90aa221ffc2f",
+    "accumulated_balance": 150.320000,
+    "settlement_status": "ready"
+  }
+}</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SETTLEMENT WITHDRAWAL MODAL -->
+    <div class="modal-overlay" id="withdraw-modal">
+        <div class="modal-content glass-panel glow-primary">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title-text">Process Settlement</h3>
+                <button class="close-btn" onclick="closeWithdrawModal()">&times;</button>
+            </div>
+            
+            <div id="modal-form-view">
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">Convert your accumulated simulation balance into a settlement payload. Select payment routing protocol.</p>
+                
+                <div class="form-group">
+                    <label>Routing Settlement Protocol</label>
+                    <select class="form-input" id="withdraw-method">
+                        <option value="usdt">USDT Tether (TRC-20 Instant)</option>
+                        <option value="stripe">Stripe Instant Payout (Debit Card)</option>
+                        <option value="paypal">PayPal Merchant Clearing</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Settlement Destination Address</label>
+                    <input type="text" class="form-input" placeholder="e.g. TRx9832... or account email" id="withdraw-destination">
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 28px;">
+                    <label>Settlement Amount (USD)</label>
+                    <div style="position: relative; display: flex; align-items: center;">
+                        <span style="position: absolute; left: 16px; font-family: var(--font-mono); font-weight:600;">$</span>
+                        <input type="number" class="form-input" id="withdraw-amount" style="padding-left: 32px;" step="0.01">
+                        <button class="btn btn-cyan" style="position: absolute; right: 8px; font-size: 11px; padding: 6px 12px;" onclick="setMaxWithdraw()">MAX</button>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-dark); margin-top: 6px;" id="available-settle-text">Available: $0.00</span>
+                </div>
+                
+                <button class="btn" style="width: 100%;" onclick="submitWithdrawal()">
+                    Initiate Wire Clearing
+                </button>
+            </div>
+            
+            <div id="modal-loading-view" class="withdrawal-progress-container">
+                <div class="withdrawal-loading-circle"></div>
+                <div class="withdrawal-step-text" id="withdrawal-step-text">Connecting to gateway node...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 AgentTraffic.io. Autonomous Programmatic Traffic & Yield Arbitrage Swarm Network.</p>
+            <p style="margin-top: 8px;">
+                <a href="#" onclick="switchPage('landing'); return false;">Home</a> &bull; 
+                <a href="#" onclick="switchPage('dashboard'); return false;">Dashboard</a> &bull; 
+                <a href="#" onclick="switchPage('docs'); return false;">API Config</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="app.js"></script>
+</body>
+</html>
